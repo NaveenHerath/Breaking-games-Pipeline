@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data: never commit raw data, databases or generated outputs
+data/
+*.db
+*.sqlite
+*.csv
+!seeds/*.csv
+review/*.csv
+dashboard/data.json
+
+# Editors / OS
+.vscode/
+Thumbs.db
+.DS_Store
