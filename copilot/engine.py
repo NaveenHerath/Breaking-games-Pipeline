@@ -61,6 +61,7 @@ ESTIMATE_SIGNALS = {
     "clean": "excludes rule-flagged bot carts",
     "abandoned_carts": "abandoned carts are linked to products by name and exclude rule-flagged bots",
 }
+PRODUCT_ONLY_SIGNALS = ("pageviews", "sessions", "abandoned_carts")  # exact at channel / month level
 PRODUCT_TRAFFIC_TABLES = ("mart_holiday_dashboard", "fct_product_performance", "stg_referrals", "int_referral_traffic")
 
 
@@ -89,8 +90,9 @@ def check_sql(sql):
 
 def label(sql):
     s = sql.lower()
+    product_level = any(t in s for t in PRODUCT_TRAFFIC_TABLES)
     reasons = [why for word, why in ESTIMATE_SIGNALS.items()
-               if word in s and (word not in ("pageviews", "sessions") or any(t in s for t in PRODUCT_TRAFFIC_TABLES))]
+               if word in s and (word not in PRODUCT_ONLY_SIGNALS or product_level)]
     return ("estimate", sorted(set(reasons))) if reasons else ("exact", [])
 
 

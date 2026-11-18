@@ -41,5 +41,10 @@ def test_product_pageviews_are_an_estimate():
     assert engine.label("SELECT product_title, pageviews FROM mart_holiday_dashboard")[0] == "estimate"
 
 
+def test_monthly_abandoned_carts_are_not_called_product_matching():
+    kind, reasons = engine.label("SELECT abandoned_carts, clean_abandoned_carts FROM fct_checkout_summary")
+    assert kind == "estimate" and not any("products by name" in r for r in reasons)
+
+
 def test_channel_pageviews_are_exact():
     assert engine.label("SELECT channel, pageviews FROM fct_channel_performance")[0] == "exact"

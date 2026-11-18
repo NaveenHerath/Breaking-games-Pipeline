@@ -17,9 +17,10 @@ st.caption("Ask a question in plain English. You get the answer, the SQL behind 
 EXAMPLES = [
     "What is total revenue?",
     "What are the top 5 products by revenue and their share of revenue?",
-    "Which channel has the highest conversion rate, and what did Meta cost per checkout session?",
+    "Compare Organic Search and Meta: sessions, checkout sessions, conversion rate and Meta spend.",
     "How many products are in each reprint bucket, and how much revenue does each bucket hold?",
     "What was the abandonment rate in July 2025 before and after removing bot carts?",
+    "Which products are in the Investigate bucket, with their pageviews and units sold?",
 ]
 with st.sidebar:
     st.subheader("Try one of these")
