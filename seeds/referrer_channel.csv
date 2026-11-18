@@ -1,0 +1,423 @@
+referrer,channel,channel_type,rule
+(direct),Direct,No referrer,blank referrer
+10times,Referral,Other website,default: not on any list
+123formbuilder,Referral,Other website,default: not on any list
+163,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+2fasts,Referral,Other website,default: not on any list
+abc,Referral,Other website,default: not on any list
+acehardware,Referral,Other website,default: not on any list
+adcombo,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+adlibraryspy,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+admagic,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+adsensecustomsearchads,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+aftership,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+ageekgirlsguide,Referral,Other website,default: not on any list
+aglasem,Referral,Other website,default: not on any list
+alexcutlergames,Referral,Other website,default: not on any list
+algerie360,Referral,Other website,default: not on any list
+allianztravelinsurance,Referral,Other website,default: not on any list
+almanac,Referral,Other website,default: not on any list
+altjang,Referral,Other website,default: not on any list
+amazon,Referral,Other website,default: not on any list
+ampproject,Referral,Other website,default: not on any list
+android,Referral,Other website,default: not on any list
+animalpolitico,Referral,Other website,default: not on any list
+ansudu,Referral,Other website,default: not on any list
+aol,Organic Search,Search engine,listed under Organic Search / Search engine
+aol mail,Email,Email / webmail,listed under Email / Email / webmail
+asana,Referral,Other website,default: not on any list
+ask,Organic Search,Search engine,listed under Organic Search / Search engine
+atlas,Referral,Other website,default: not on any list
+atlassian,Referral,Other website,default: not on any list
+au4etop,Referral,Other website,default: not on any list
+auone,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+australianwomenonline,Referral,Other website,default: not on any list
+babylist,Referral,Other website,default: not on any list
+baciakte,Referral,Other website,default: not on any list
+baidu,Organic Search,Search engine,listed under Organic Search / Search engine
+base23,Referral,Other website,default: not on any list
+beacons,Other Social,Social / video / community,listed under Other Social / Social / video / community
+beveragepromo,Referral,Other website,default: not on any list
+beyluizee,Referral,Other website,default: not on any list
+bgg,Referral,Board game community / press,listed under Referral / Board game community / press
+bigbag,Referral,Other website,default: not on any list
+bigboxofmagic,Referral,Other website,default: not on any list
+bigpond,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+bigspy,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+bing,Organic Search,Search engine,listed under Organic Search / Search engine
+bit,Referral,Other website,default: not on any list
+bitso,Referral,Other website,default: not on any list
+blackle,Organic Search,Search engine,listed under Organic Search / Search engine
+blogspot,Other Social,Social / video / community,listed under Other Social / Social / video / community
+boardgamearena,Referral,Board game community / press,listed under Referral / Board game community / press
+boardgamegeek,Referral,Board game community / press,listed under Referral / Board game community / press
+boardgamemanufacturers,Referral,Other website,default: not on any list
+boardgamequest,Referral,Board game community / press,listed under Referral / Board game community / press
+boardlife,Referral,Board game community / press,listed under Referral / Board game community / press
+boogiedice,Referral,Other website,default: not on any list
+boredpanda,Referral,Other website,default: not on any list
+bostonfig,Referral,Other website,default: not on any list
+bracketology,Referral,Other website,default: not on any list
+brave,Organic Search,Search engine,listed under Organic Search / Search engine
+breakinggames,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+breakinggamesdistribution,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+brettspiel-news,Referral,Board game community / press,listed under Referral / Board game community / press
+brokescholar,Referral,Other website,default: not on any list
+browseand-search,Organic Search,Search engine,listed under Organic Search / Search engine
+browserstack,Referral,Other website,default: not on any list
+bt,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+buybkpas,Referral,Other website,default: not on any list
+campaign-archive,Email,Email / webmail,listed under Email / Email / webmail
+canadianmortgagetrends,Referral,Other website,default: not on any list
+cannibalhalflinggaming,Referral,Other website,default: not on any list
+capitaloneshopping,Referral,Other website,default: not on any list
+cardboardedison,Referral,Other website,default: not on any list
+casualgamerevolution,Referral,Board game community / press,listed under Referral / Board game community / press
+cb-zscaler-pages,Referral,Other website,default: not on any list
+cbinsights,Referral,Other website,default: not on any list
+cbssports,Referral,Other website,default: not on any list
+centrum,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+centurylink,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+chatgpt,Referral,AI assistant,listed under Referral / AI assistant
+cjzzc,Referral,Other website,default: not on any list
+clagame,Referral,Other website,default: not on any list
+claude,Referral,AI assistant,listed under Referral / AI assistant
+cleantechnica,Referral,Other website,default: not on any list
+cleverplayingcards,Referral,Other website,default: not on any list
+cloudfront,Referral,Other website,default: not on any list
+clusterplay,Referral,Other website,default: not on any list
+cmonjapan,Referral,Other website,default: not on any list
+codecue,Referral,Other website,default: not on any list
+comcast,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+core-apps,Referral,Other website,default: not on any list
+cosmoage,Referral,Other website,default: not on any list
+countryliving,Referral,Other website,default: not on any list
+craycraygames,Referral,Other website,default: not on any list
+cryptoslate,Referral,Other website,default: not on any list
+cvdesignr,Referral,Other website,default: not on any list
+cylex-canada,Referral,Other website,default: not on any list
+datadriveninvestor,Referral,Other website,default: not on any list
+datatrans,Referral,Other website,default: not on any list
+dcinside,Other Social,Social / video / community,listed under Other Social / Social / video / community
+dealdrop,Referral,Other website,default: not on any list
+deref-gmx,Email,Email / webmail,listed under Email / Email / webmail
+deref-mail,Email,Email / webmail,listed under Email / Email / webmail
+deref-web,Email,Email / webmail,listed under Email / Email / webmail
+dexenvoy,Referral,Other website,default: not on any list
+dexposure,Referral,Other website,default: not on any list
+digestley,Referral,Other website,default: not on any list
+dka3dqtjjog7y,Referral,Other website,default: not on any list
+dorar,Referral,Other website,default: not on any list
+doubleclick,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+doubtnut,Referral,Other website,default: not on any list
+dsible,Referral,Other website,default: not on any list
+duckduckgo,Organic Search,Search engine,listed under Organic Search / Search engine
+dupontregistry,Referral,Other website,default: not on any list
+dwellingsofeldervaleshop,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+easytrackapp,Referral,Other website,default: not on any list
+ebay,Referral,Other website,default: not on any list
+ecosia,Organic Search,Search engine,listed under Organic Search / Search engine
+edmontoncatfest,Referral,Other website,default: not on any list
+eggtat,Referral,Other website,default: not on any list
+elfster,Referral,Other website,default: not on any list
+emailprotection,Email,Email / webmail,listed under Email / Email / webmail
+eurostar,Referral,Other website,default: not on any list
+examine,Referral,Other website,default: not on any list
+facebook,Meta,Facebook / Instagram,listed under Meta / Facebook / Instagram
+fakenewsgame,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+fancy4work,Referral,Other website,default: not on any list
+farpewe,Referral,Other website,default: not on any list
+fatcow,Referral,Other website,default: not on any list
+fathergeek,Referral,Other website,default: not on any list
+feedly,Other Social,Social / video / community,listed under Other Social / Social / video / community
+feelsrightdesign,Referral,Other website,default: not on any list
+feishu,Other Social,Social / video / community,listed under Other Social / Social / video / community
+fenrir-inc,Referral,Other website,default: not on any list
+find-open,Organic Search,Search engine,listed under Organic Search / Search engine
+fisr,Referral,Other website,default: not on any list
+force,Referral,Other website,default: not on any list
+foxsports,Referral,Other website,default: not on any list
+fratha,Referral,Other website,default: not on any list
+freespoke,Organic Search,Search engine,listed under Organic Search / Search engine
+frontpage,Referral,Other website,default: not on any list
+fumamx,Referral,Other website,default: not on any list
+fun-goal,Referral,Other website,default: not on any list
+funygamepulse,Referral,Other website,default: not on any list
+gamebanana,Referral,Other website,default: not on any list
+gameyayfun,Referral,Other website,default: not on any list
+gencon,Referral,Board game community / press,listed under Referral / Board game community / press
+gfk,Referral,Other website,default: not on any list
+gibiru,Organic Search,Search engine,listed under Organic Search / Search engine
+gifthero,Referral,Other website,default: not on any list
+glance,Referral,Other website,default: not on any list
+glassdoor,Referral,Other website,default: not on any list
+gmail,Email,Email / webmail,listed under Email / Email / webmail
+gmx,Email,Email / webmail,listed under Email / Email / webmail
+goblins,Referral,Other website,default: not on any list
+google,Organic Search,Search engine,listed under Organic Search / Search engine
+googleapis,Referral,Other website,default: not on any list
+googlesyndication,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+googleusercontent,Referral,Other website,default: not on any list
+gosearchresults,Organic Search,Search engine,listed under Organic Search / Search engine
+grandlife,Referral,Other website,default: not on any list
+groupda,Referral,Other website,default: not on any list
+gry-planszowe,Referral,Board game community / press,listed under Referral / Board game community / press
+guitarcenter,Referral,Other website,default: not on any list
+heav,Referral,Other website,default: not on any list
+heroku,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+herokuapp,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+hinet,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+hocbyetj,Referral,Other website,default: not on any list
+homes,Referral,Other website,default: not on any list
+hotdeals,Referral,Other website,default: not on any list
+huntnhike,Referral,Other website,default: not on any list
+iamcebu,Referral,Other website,default: not on any list
+imagicspromo,Referral,Other website,default: not on any list
+inbox,Email,Email / webmail,listed under Email / Email / webmail
+incrementors,Referral,Other website,default: not on any list
+indystar,Referral,Other website,default: not on any list
+infospace,Organic Search,Search engine,listed under Organic Search / Search engine
+instagram,Meta,Facebook / Instagram,listed under Meta / Facebook / Instagram
+jeusol,Referral,Other website,default: not on any list
+jooble,Referral,Other website,default: not on any list
+judge,Referral,Other website,default: not on any list
+juno,Email,Email / webmail,listed under Email / Email / webmail
+just-work,Referral,Other website,default: not on any list
+jwfraser,Referral,Other website,default: not on any list
+kaedama,Referral,Other website,default: not on any list
+kennycon,Referral,Other website,default: not on any list
+kickstarter,Referral,Board game community / press,listed under Referral / Board game community / press
+klaviyo,Email,Email / webmail,listed under Email / Email / webmail
+laitrcus,Referral,Other website,default: not on any list
+leagueofgamemakers,Referral,Board game community / press,listed under Referral / Board game community / press
+libguides,Referral,Other website,default: not on any list
+lilo,Organic Search,Search engine,listed under Organic Search / Search engine
+linkedhelper,Referral,Other website,default: not on any list
+linkedin,Other Social,Social / video / community,listed under Other Social / Social / video / community
+linktr,Other Social,Social / video / community,listed under Other Social / Social / video / community
+live,Email,Email / webmail,listed under Email / Email / webmail
+liyi,Referral,Other website,default: not on any list
+localhost,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+ludold,Referral,Other website,default: not on any list
+luxxle,Organic Search,Search engine,listed under Organic Search / Search engine
+madqeos,Referral,Other website,default: not on any list
+magepng,Referral,Other website,default: not on any list
+magpul,Referral,Other website,default: not on any list
+mailchi,Email,Email / webmail,listed under Email / Email / webmail
+mapyourshow,Referral,Board game community / press,listed under Referral / Board game community / press
+marca,Referral,Other website,default: not on any list
+markeegames,Referral,Other website,default: not on any list
+media-joy,Referral,Other website,default: not on any list
+medium,Other Social,Social / video / community,listed under Other Social / Social / video / community
+meetsmore,Referral,Other website,default: not on any list
+megacatstudios,Referral,Other website,default: not on any list
+mensa,Referral,Other website,default: not on any list
+mensamindgames,Referral,Other website,default: not on any list
+menshealth,Referral,Other website,default: not on any list
+merchantos,Referral,Other website,default: not on any list
+meta,Meta,Facebook / Instagram,listed under Meta / Facebook / Instagram
+metafilter,Referral,Other website,default: not on any list
+meteocast,Referral,Other website,default: not on any list
+meuikcr,Referral,Other website,default: not on any list
+microsoft,Referral,Other website,default: not on any list
+milan-spiele,Referral,Board game community / press,listed under Referral / Board game community / press
+minea,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+minepi,Referral,Other website,default: not on any list
+minigame,Referral,Other website,default: not on any list
+mirror,Referral,Other website,default: not on any list
+misprintedtype,Referral,Other website,default: not on any list
+mixtapethegame,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+mobile,Referral,Other website,default: not on any list
+mojeek,Organic Search,Search engine,listed under Organic Search / Search engine
+moonquakeescape,Referral,Other website,default: not on any list
+muesliswap,Referral,Other website,default: not on any list
+musthavemom,Referral,Other website,default: not on any list
+mybrowseraddon,Referral,Other website,default: not on any list
+myheritage,Referral,Other website,default: not on any list
+myonlineguide,Referral,Other website,default: not on any list
+myregistry,Referral,Other website,default: not on any list
+myshopify,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+mywishlist,Referral,Other website,default: not on any list
+najnah,Referral,Other website,default: not on any list
+name,Referral,Other website,default: not on any list
+nanobugs,Referral,Other website,default: not on any list
+nastol,Referral,Other website,default: not on any list
+naver,Organic Search,Search engine,listed under Organic Search / Search engine
+neighbourly,Other Social,Social / video / community,listed under Other Social / Social / video / community
+neolms,Referral,Other website,default: not on any list
+nerdstable,Referral,Board game community / press,listed under Referral / Board game community / press
+nest,Referral,Other website,default: not on any list
+netsuite,Referral,Other website,default: not on any list
+nextdoor,Other Social,Social / video / community,listed under Other Social / Social / video / community
+nextjs,Referral,Other website,default: not on any list
+nexusmods,Referral,Other website,default: not on any list
+nouvelhabitat,Referral,Other website,default: not on any list
+npr,Referral,Other website,default: not on any list
+nytimes,Referral,Other website,default: not on any list
+ocean,Referral,Other website,default: not on any list
+odnoklassniki,Other Social,Social / video / community,listed under Other Social / Social / video / community
+office,Email,Email / webmail,listed under Email / Email / webmail
+okcupid,Other Social,Social / video / community,listed under Other Social / Social / video / community
+oomphsupplychain,Referral,Other website,default: not on any list
+openai,Referral,AI assistant,listed under Referral / AI assistant
+openmultipleurl,Referral,Other website,default: not on any list
+opera,Referral,Other website,default: not on any list
+optimum,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+orange,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+outlook.com,Email,Email / webmail,listed under Email / Email / webmail
+packers,Referral,Other website,default: not on any list
+pagefly,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+pairofjacksgames,Referral,Other website,default: not on any list
+parents,Referral,Other website,default: not on any list
+parentsdome,Referral,Other website,default: not on any list
+parfum-zentrum,Referral,Other website,default: not on any list
+paxsite,Referral,Board game community / press,listed under Referral / Board game community / press
+pch,Referral,Other website,default: not on any list
+perplexity,Referral,AI assistant,listed under Referral / AI assistant
+petalsearch,Organic Search,Search engine,listed under Organic Search / Search engine
+photoeditor,Referral,Other website,default: not on any list
+pinterest,Other Social,Social / video / community,listed under Other Social / Social / video / community
+pixieset,Referral,Other website,default: not on any list
+playpartyplan,Referral,Other website,default: not on any list
+poki,Referral,Other website,default: not on any list
+polymersearch,Organic Search,Search engine,listed under Organic Search / Search engine
+poopthegame,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+popularmechanics,Referral,Other website,default: not on any list
+portent,Referral,Other website,default: not on any list
+primerahora,Referral,Other website,default: not on any list
+printplaygames,Referral,Board game community / press,listed under Referral / Board game community / press
+progressive,Referral,Other website,default: not on any list
+pureinfotech,Referral,Other website,default: not on any list
+questingame,Referral,Other website,default: not on any list
+quizzop,Referral,Other website,default: not on any list
+qwant,Organic Search,Search engine,listed under Organic Search / Search engine
+qwenlm,Referral,AI assistant,listed under Referral / AI assistant
+rackcdn,Referral,Other website,default: not on any list
+radio,Referral,Other website,default: not on any list
+radio-ao-vivo,Referral,Other website,default: not on any list
+rafalreyzer,Referral,Other website,default: not on any list
+raindrop,Other Social,Social / video / community,listed under Other Social / Social / video / community
+ralitymeph,Referral,Other website,default: not on any list
+rapoar,Referral,Other website,default: not on any list
+ravenswoodstock,Referral,Other website,default: not on any list
+realnull,Referral,Other website,default: not on any list
+reddit,Other Social,Social / video / community,listed under Other Social / Social / video / community
+reliaslearning,Referral,Other website,default: not on any list
+rescuetime,Referral,Other website,default: not on any list
+resulthunter,Organic Search,Search engine,listed under Organic Search / Search engine
+riseoftribes,Referral,Other website,default: not on any list
+robots,Referral,Other website,default: not on any list
+rofys,Referral,Other website,default: not on any list
+romyew,Referral,Other website,default: not on any list
+royalroad,Referral,Other website,default: not on any list
+rpggeek,Referral,Board game community / press,listed under Referral / Board game community / press
+rugiss,Referral,Other website,default: not on any list
+ruliweb,Other Social,Social / video / community,listed under Other Social / Social / video / community
+rutergames,Referral,Other website,default: not on any list
+sahmreviews,Referral,Other website,default: not on any list
+salesforce,Referral,Other website,default: not on any list
+scalesstaging,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+searchnowfind,Organic Search,Search engine,listed under Organic Search / Search engine
+seattletimes,Referral,Other website,default: not on any list
+secrethitler,Referral,Board game community / press,listed under Referral / Board game community / press
+seesaa,Referral,Other website,default: not on any list
+sellersmith,Referral,Other website,default: not on any list
+semrush,Referral,Other website,default: not on any list
+seogroup,Referral,Other website,default: not on any list
+server340,Referral,Other website,default: not on any list
+seznam,Organic Search,Search engine,listed under Organic Search / Search engine
+seznam mail,Email,Email / webmail,listed under Email / Email / webmail
+sharij,Referral,Other website,default: not on any list
+sheet2site-staging,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+shop,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+shopify,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+shopifyapps,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+shopperapproved,Referral,Other website,default: not on any list
+signaturehound,Referral,Other website,default: not on any list
+slashpet,Referral,Other website,default: not on any list
+snapchat,Other Social,Social / video / community,listed under Other Social / Social / video / community
+snappygame,Referral,Other website,default: not on any list
+snhu,Referral,Other website,default: not on any list
+snowconmaine,Referral,Other website,default: not on any list
+soarsvr,Referral,Other website,default: not on any list
+sogou,Organic Search,Search engine,listed under Organic Search / Search engine
+someecards,Referral,Other website,default: not on any list
+sourcescrub,Referral,Other website,default: not on any list
+sparktoro,Referral,Other website,default: not on any list
+spectrum,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+spieletastisch,Referral,Board game community / press,listed under Referral / Board game community / press
+sstl,Referral,Other website,default: not on any list
+startpage,Organic Search,Search engine,listed under Organic Search / Search engine
+steamcommunity,Other Social,Social / video / community,listed under Other Social / Social / video / community
+stocktwits,Other Social,Social / video / community,listed under Other Social / Social / video / community
+stormz,Referral,Other website,default: not on any list
+studysafar,Referral,Other website,default: not on any list
+syndicatedsearch,Paid Ads,Ad network / paid search,listed under Paid Ads / Ad network / paid search
+t-online,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+tabletop,Referral,Board game community / press,listed under Referral / Board game community / press
+tabletopgamesblog,Referral,Board game community / press,listed under Referral / Board game community / press
+tabletopia,Referral,Board game community / press,listed under Referral / Board game community / press
+takethislollipop,Referral,Other website,default: not on any list
+tasteofhome,Referral,Other website,default: not on any list
+ted,Referral,Other website,default: not on any list
+telenet,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+tenereteam,Referral,Other website,default: not on any list
+thabad,Referral,Other website,default: not on any list
+thedailybeast,Referral,Other website,default: not on any list
+thedailynews,Referral,Other website,default: not on any list
+thekingsabbey,Referral,Other website,default: not on any list
+theverge,Referral,Other website,default: not on any list
+thingstogetme,Referral,Other website,default: not on any list
+thoughtcatalog,Referral,Other website,default: not on any list
+thrillist,Referral,Other website,default: not on any list
+tiktok,Other Social,Social / video / community,listed under Other Social / Social / video / community
+tinder,Other Social,Social / video / community,listed under Other Social / Social / video / community
+titan,Email,Email / webmail,listed under Email / Email / webmail
+toms,Referral,Other website,default: not on any list
+topcashback,Referral,Other website,default: not on any list
+travelerdoor,Referral,Other website,default: not on any list
+travelontv,Referral,Other website,default: not on any list
+tumbleweird,Referral,Other website,default: not on any list
+tweaktown,Referral,Other website,default: not on any list
+twitter,Other Social,Social / video / community,listed under Other Social / Social / video / community
+tyehorizon,Referral,Other website,default: not on any list
+ultimaker,Referral,Other website,default: not on any list
+unbouncepages,Internal,Own sites / shop tooling,listed under Internal / Own sites / shop tooling
+uncleandytoys,Referral,Other website,default: not on any list
+uniregistry,Referral,Other website,default: not on any list
+uopeople,Referral,Other website,default: not on any list
+upwork,Referral,Other website,default: not on any list
+uutool,Referral,Other website,default: not on any list
+vexels,Referral,Other website,default: not on any list
+vicesreserve,Referral,Other website,default: not on any list
+videosolo,Referral,Other website,default: not on any list
+vkontakte,Other Social,Social / video / community,listed under Other Social / Social / video / community
+vodafone,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+vortexbety,Referral,Other website,default: not on any list
+vpksolutions,Referral,Other website,default: not on any list
+walls-relax-0s5,Referral,Other website,default: not on any list
+web,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+websudoku,Referral,Other website,default: not on any list
+werenotwizards,Referral,Other website,default: not on any list
+whoseturn,Referral,Other website,default: not on any list
+williamenders,Referral,Other website,default: not on any list
+win646,Referral,Other website,default: not on any list
+wired,Referral,Other website,default: not on any list
+wishlist,Referral,Other website,default: not on any list
+withjoy,Referral,Other website,default: not on any list
+wordwar,Referral,Other website,default: not on any list
+workona,Referral,Other website,default: not on any list
+workplace,Other Social,Social / video / community,listed under Other Social / Social / video / community
+wp,Email,ISP portal / webmail,listed under Email / ISP portal / webmail
+xvideos,Referral,Other website,default: not on any list
+ya,Organic Search,Search engine,listed under Organic Search / Search engine
+yahoo!,Organic Search,Search engine,listed under Organic Search / Search engine
+yahoo! mail,Email,Email / webmail,listed under Email / Email / webmail
+yandex,Organic Search,Search engine,listed under Organic Search / Search engine
+yellow-search,Organic Search,Search engine,listed under Organic Search / Search engine
+youtube,Other Social,Social / video / community,listed under Other Social / Social / video / community
+zainview,Referral,Other website,default: not on any list
+zerohedge,Referral,Other website,default: not on any list
+zixcentral,Email,Email / webmail,listed under Email / Email / webmail
+zoominfo,Referral,Other website,default: not on any list
+zscloud,Referral,Other website,default: not on any list
