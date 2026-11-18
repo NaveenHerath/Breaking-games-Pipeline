@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking Games Pipeline</title>
+<meta name="description" content="Six disconnected exports turned into a tested data pipeline, a holiday dashboard and an AI Data Copilot.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">Breaking Games Pipeline</a>
+    <div class="links">
+      <a href="./" aria-current="page">Overview</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="copilot.html">Copilot</a>
+      <a href="https://github.com/NaveenHerath/Breaking-games-Pipeline">Code</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="demo-pill">Demo · synthetic data</span>
+    <h1>Six exports that didn't connect, turned into numbers a team can trust.</h1>
+    <p class="lead">A board game publisher's Shopify, traffic and Meta exports, rebuilt into a tested warehouse with
+      one command. On top: a holiday dashboard, AI tools that repair the weakest joins with a human approving every
+      change, and a Copilot that answers questions in plain English and shows its SQL.</p>
+    <div class="btns">
+      <a class="btn primary" href="dashboard.html">Open the dashboard</a>
+      <a class="btn" href="copilot.html">Ask the Copilot</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid g4" id="stats"></div>
+  </section>
+
+  <section>
+    <h2>Before vs after</h2>
+    <p class="sub">What the raw exports said, and what the tested pipeline says.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Area</th><th>Before</th><th></th><th>After</th><th>What it means</th></tr></thead>
+        <tbody id="comparison"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">Each layer is one numbered SQL file. The whole warehouse is deleted and rebuilt from the raw files on every run,
+      and nothing reaches the dashboard unless every test passes.</p>
+    <div class="flow">
+      <div class="step"><b>Raw</b><span>6 CSV exports, loaded as-is, with source file and load time</span></div>
+      <div class="step"><b>Staging</b><span>clean names and types, blanks → NULL, no logic</span></div>
+      <div class="step"><b>Dimensions</b><span>products, referrers → 8 channels, carts</span></div>
+      <div class="step"><b>Facts</b><span>product, channel, campaign, monthly checkout</span></div>
+      <div class="step"><b>Mart</b><span>one wide row per product, ready to chart</span></div>
+      <div class="step gate"><b>Quality gate</b><span>golden numbers + structure tests; a failure stops the run</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>AI that suggests, a human approves</h2>
+    <p class="sub">No AI tool writes to the warehouse. Suggestions go into a review file; approved rows become small lookup
+      tables in Git, so every decision has an audit trail.</p>
+    <div class="grid g4">
+      <div class="card"><h3>URL matcher</h3><p>Local fuzzy matching handles the easy cases; only the unsure middle goes to Claude Haiku.
+        Found the renamed flagship pages that hid most of the revenue's traffic.</p></div>
+      <div class="card"><h3>Referrer labeller</h3><p>Claude Haiku sorts referrers into 8 channels with a confidence score, tested
+        against hand-made labels with the answers hidden.</p></div>
+      <div class="card"><h3>Bot check</h3><p>An Isolation Forest (no LLM) scores how unusual each cart is and checks the
+        "quantity &gt; 5" bot rule from a second angle.</p></div>
+      <div class="card"><h3>Data Copilot</h3><p>Claude Sonnet writes one SQL query from the schema only. SELECT-only, row limit,
+        read-only database, time limit, and an exact/estimate label on every answer.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    All numbers on this site come from a <strong>synthetic</strong> dataset with the same columns and shape as the real exports;
+    products and figures are invented. Built with Python, SQLite, pytest, Chart.js and the Claude API.
+  </footer>
+</div>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = v => (v * 100).toFixed(1) + "%";
+fetch("data.json").then(r => r.json()).then(d => {
+  const k = d.kpis;
+  const stats = [
+    ["$" + Math.round(k.total_revenue).toLocaleString("en-US"), "revenue across " + k.products + " products"],
+    [pct(k.top3_revenue_share), "of revenue from the top 3 products"],
+    [pct(k.abandonment_adjusted), "real abandonment (vs " + pct(k.abandonment_naive) + " naive)"],
+    ["$" + Math.round(k.meta_cost_per_checkout_session), "Meta cost per checkout session"],
+  ];
+  document.getElementById("stats").innerHTML = stats.map(([v, l]) =>
+    `<div class="card stat"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  document.getElementById("comparison").innerHTML = d.comparison.map(r =>
+    `<tr><td><strong>${esc(r.area)}</strong></td><td class="before">${esc(r.before)}</td><td class="arrow">→</td>` +
+    `<td class="after">${esc(r.after)}</td><td class="meaning">${esc(r.meaning)}</td></tr>`).join("");
+}).catch(() => {
+  document.getElementById("comparison").innerHTML = `<tr><td colspan="5" class="err">Could not load data.json.</td></tr>`;
+});
+</script>
+</body>
+</html>

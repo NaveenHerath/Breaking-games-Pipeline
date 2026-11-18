@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Copilot</title>
+<meta name="description" content="Ask the demo warehouse a question in plain English and see the SQL behind the answer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="./">Breaking Games Pipeline</a>
+    <div class="links">
+      <a href="./">Overview</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="copilot.html" aria-current="page">Copilot</a>
+      <a href="https://github.com/NaveenHerath/Breaking-games-Pipeline">Code</a>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding-bottom:10px">
+    <span class="demo-pill">Demo · synthetic data</span>
+    <h1 style="font-size:clamp(28px,4.4vw,40px)">Ask the warehouse a question.</h1>
+    <p class="lead">Claude writes one SQL query from the table and column names only, never the data. The query is checked,
+      run read-only, and the answer is labelled <span class="badge exact">EXACT</span> or <span class="badge estimate">ESTIMATE</span>.</p>
+  </header>
+
+  <section style="padding-top:0">
+    <form class="ask" id="form">
+      <input id="q" maxlength="300" autocomplete="off" placeholder="e.g. What is total revenue?" aria-label="Your question">
+      <button class="btn primary" id="go" type="submit">Ask</button>
+    </form>
+    <div class="chips" id="chips"></div>
+    <div class="result" id="result"></div>
+  </section>
+
+  <footer>
+    Safety checks: schema only is sent to the model · single SELECT/WITH query · forbidden keywords rejected · 200-row limit ·
+    read-only database · 5-second time limit · per-visitor question limit. All data here is synthetic.
+  </footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "What is total revenue?",
+  "What are the top 5 products by revenue and their share of revenue?",
+  "Compare Organic Search and Meta: sessions, checkout sessions, conversion rate and Meta spend.",
+  "How many products are in each reprint bucket, and how much revenue does each bucket hold?",
+  "What was the abandonment rate in July 2025 before and after removing bot carts?",
+  "Which products are in the Investigate bucket, with their pageviews and units sold?",
+];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = v => typeof v === "number" ? (Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { maximumFractionDigits: 4 })) : esc(v ?? "–");
+const $ = id => document.getElementById(id);
+
+$("chips").innerHTML = EXAMPLES.map(q => `<button class="chip" type="button">${esc(q)}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  if (e.target.classList.contains("chip")) { $("q").value = e.target.textContent; ask(); }
+});
+$("form").addEventListener("submit", e => { e.preventDefault(); ask(); });
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (question.length < 3) return;
+  $("go").disabled = true; $("go").textContent = "Thinking…";
+  $("result").innerHTML = `<p class="muted">Writing and running the query…</p>`;
+  try {
+    const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                          body: JSON.stringify({ question }) });
+    render(await res.json());
+  } catch (e) {
+    $("result").innerHTML = `<p class="err">Could not reach the Copilot (${esc(e.message)}).</p>`;
+  } finally {
+    $("go").disabled = false; $("go").textContent = "Ask";
+  }
+}
+
+function render(r) {
+  let html = "";
+  if (r.error) {
+    html += `<p class="err"><strong>Could not answer:</strong> ${esc(r.error)}</p>`;
+  } else {
+    html += r.label === "exact"
+      ? `<div><span class="badge exact">EXACT</span> <span class="muted">computed directly from the store and ad exports</span></div>`
+      : `<div><span class="badge estimate">ESTIMATE</span> <span class="muted">${esc(r.label_reasons.join("; "))}</span></div>`;
+    const head = r.columns.map(c => `<th>${esc(c)}</th>`).join("");
+    const body = r.rows.map(row => `<tr>${row.map(v => `<td class="${typeof v === "number" ? "num" : ""}">${fmt(v)}</td>`).join("")}</tr>`).join("");
+    html += `<div class="table-wrap"><table><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td class="muted">No rows</td></tr>`}</tbody></table></div>`;
+    if (r.plan) html += `<p class="muted" style="margin:0">${esc(r.plan)}</p>`;
+  }
+  if (r.sql) html += `<details><summary>SQL used</summary><pre>${esc(r.sql)}</pre></details>`;
+  $("result").innerHTML = html;
+}
+</script>
+</body>
+</html>

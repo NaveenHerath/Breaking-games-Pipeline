@@ -44,6 +44,21 @@ streamlit run copilot/app.py                 # Data Copilot (needs ANTHROPIC_API
 `run_pipeline.py` deletes `data/warehouse.db`, reloads every raw file, runs `sql/01-05` in order, runs
 48 tests, and only then exports the dashboard data. Same input, same output, every time.
 
+## Public demo (synthetic data)
+
+`web/` is a Vercel site: an overview with the before/after table, the dashboard, and the Data Copilot as a
+Python serverless function (`web/api/ask.py`). It ships **synthetic data only**: `synthetic/make_sample.py`
+invents exports with the same columns and shape, and `synthetic/build_demo.py` runs this same pipeline on
+them (golden-number tests skip; all structure tests run) and writes `web/data.json` and `web/db/demo.db`.
+
+```bash
+python synthetic/build_demo.py      # rebuild the demo data, then commit web/
+```
+
+Deploy: on vercel.com, **Add New → Project → import this repo**, set **Root Directory = `web`**, add the
+environment variable `ANTHROPIC_API_KEY` (use a separate key with a spend limit), and deploy. Every push
+to `main` redeploys.
+
 ## Key findings
 
 | Question | Answer |
