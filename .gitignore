@@ -15,6 +15,10 @@ data/
 !seeds/*.csv
 review/*.csv
 dashboard/data.json
+synthetic/output/
+
+# The public demo ships SYNTHETIC data only (built by synthetic/build_demo.py)
+!web/db/demo.db
 
 # Editors / OS
 .vscode/

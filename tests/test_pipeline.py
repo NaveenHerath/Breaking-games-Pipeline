@@ -8,8 +8,11 @@ Run on its own with `pytest`, or automatically at the end of `python run_pipelin
 """
 import pytest
 
-from bgpipe.config import CHANNELS
+from bgpipe.config import CHANNELS, SYNTHETIC
 from bgpipe.db import connect
+
+# Golden numbers describe the REAL data; the synthetic demo build skips them (structure tests still run).
+golden = pytest.mark.skipif(SYNTHETIC, reason="golden numbers apply to the real data only")
 
 
 @pytest.fixture(scope="module")
@@ -28,22 +31,27 @@ def kpi(db, column):
 
 
 # ----------------------------------------------------------------- golden numbers
+@golden
 def test_99_products(db):
     assert one(db, "SELECT COUNT(*) FROM dim_product") == 99
 
 
+@golden
 def test_total_revenue(db):
     assert kpi(db, "total_revenue") == pytest.approx(61085.33, abs=0.005)
 
 
+@golden
 def test_1062_carts(db):
     assert one(db, "SELECT COUNT(*) FROM int_carts") == 1062
 
 
+@golden
 def test_28_bot_carts(db):
     assert one(db, "SELECT SUM(is_bot) FROM int_carts") == 28
 
 
+@golden
 def test_july_adjusted_abandonment(db):
     july = db.execute(
         "SELECT clean_abandoned_carts, completed_orders, abandonment_rate_adjusted "
@@ -53,19 +61,23 @@ def test_july_adjusted_abandonment(db):
     assert july[2] == pytest.approx(0.508, abs=0.0005)
 
 
+@golden
 def test_naive_abandonment(db):
     assert kpi(db, "abandonment_naive") == pytest.approx(0.912, abs=0.0005)
 
 
+@golden
 def test_meta_spend(db):
     assert one(db, "SELECT SUM(spend_usd) FROM stg_meta_campaigns") == pytest.approx(37200.94, abs=0.005)
 
 
+@golden
 def test_meta_cost_per_checkout_session(db):
     assert kpi(db, "meta_checkout_sessions") == 113
     assert kpi(db, "meta_cost_per_checkout_session") == pytest.approx(329.21, abs=0.01)
 
 
+@golden
 def test_top3_are_eldervale_and_revenue_shares(db):
     top3 = [r[0] for r in db.execute(
         "SELECT product_title FROM mart_holiday_dashboard WHERE revenue_rank <= 3")]
@@ -74,6 +86,7 @@ def test_top3_are_eldervale_and_revenue_shares(db):
     assert kpi(db, "top10_revenue_share") == pytest.approx(0.745, abs=0.001)
 
 
+@golden
 def test_organic_search_beats_meta_per_pageview(db):
     ratio = one(db, """
         SELECT o.checkouts_per_pageview / m.checkouts_per_pageview

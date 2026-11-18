@@ -58,6 +58,7 @@
     <h1>Breaking Games · Holiday Dashboard</h1>
     <p>Jan–Jul 2025 · every number comes from the tested pipeline (<code>mart_holiday_dashboard</code>, <code>mart_kpis</code>, <code>fct_*</code>)</p>
   </header>
+  <div id="banner"></div>
 
   <section class="grid kpis" id="kpis"></section>
 
@@ -241,6 +242,12 @@ fetch("data.json")
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     setupChartDefaults();
+    if (d.dataset === "synthetic") {
+      document.getElementById("banner").innerHTML =
+        `<div class="card" style="margin-top:16px;border-color:var(--accent-2)"><strong>Demo data.</strong> ` +
+        `Every number here comes from a synthetic dataset with the same shape as the real exports; products are invented. ` +
+        `<a href="/" style="color:var(--accent)">← Back to the project</a> · <a href="/copilot.html" style="color:var(--accent)">Ask the Copilot</a></div>`;
+    }
     kpiTiles(d.kpis, d);
     pareto(d.products);
     reprintTable(d.products, d.bucket_reasons);

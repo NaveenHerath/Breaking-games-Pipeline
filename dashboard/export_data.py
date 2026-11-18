@@ -65,7 +65,7 @@ def main():
         conn.close()
     out = DASHBOARD_DIR / "data.json"
     out.write_text(json.dumps(data, indent=1), encoding="utf-8")
-    print(f"  wrote {out.relative_to(DASHBOARD_DIR.parent)} ({len(data['products'])} products)")
+    print(f"  wrote {out} ({len(data['products'])} products)")
 
 
 if __name__ == "__main__":

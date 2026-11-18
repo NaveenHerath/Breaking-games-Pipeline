@@ -1,13 +1,25 @@
-"""Project paths and constants. Everything is relative to the repo root, so nothing is hard-coded."""
+"""Project paths and constants. Everything is relative to the repo root, so nothing is hard-coded.
+
+Defaults point at the real data. The synthetic demo build (synthetic/build_demo.py) overrides them
+with BG_* environment variables, so the exact same pipeline code builds both.
+"""
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = ROOT / "data" / "raw"
-WAREHOUSE = ROOT / "data" / "warehouse.db"
-SEEDS_DIR = ROOT / "seeds"
+
+
+def _path(env_name, default):
+    return Path(os.environ[env_name]) if os.environ.get(env_name) else default
+
+
+RAW_DIR = _path("BG_RAW_DIR", ROOT / "data" / "raw")
+WAREHOUSE = _path("BG_WAREHOUSE", ROOT / "data" / "warehouse.db")
+SEEDS_DIR = _path("BG_SEEDS_DIR", ROOT / "seeds")
 SQL_DIR = ROOT / "sql"
 REVIEW_DIR = ROOT / "review"
-DASHBOARD_DIR = ROOT / "dashboard"
+DASHBOARD_DIR = _path("BG_DASHBOARD_DIR", ROOT / "dashboard")
+SYNTHETIC = os.environ.get("BG_SYNTHETIC") == "1"   # skips golden-number tests (they describe real data)
 
 # The six raw exports the pipeline expects. A missing file stops the run.
 RAW_FILES = [

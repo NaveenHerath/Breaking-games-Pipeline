@@ -7,6 +7,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "copilot"))
 import engine  # noqa: E402
 
+from bgpipe.config import SYNTHETIC  # noqa: E402
+
 
 @pytest.mark.parametrize("sql", [
     "DROP TABLE dim_product",
@@ -31,6 +33,7 @@ def test_select_runs_read_only_with_row_limit():
     assert len(df) == engine.ROW_LIMIT
 
 
+@pytest.mark.skipif(SYNTHETIC, reason="golden number applies to the real data only")
 def test_total_revenue_query_is_exact():
     sql = engine.check_sql("SELECT total_revenue FROM mart_kpis")
     assert engine.run_sql(sql).iloc[0, 0] == pytest.approx(61085.33, abs=0.005)
