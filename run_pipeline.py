@@ -3,7 +3,8 @@
     python run_pipeline.py
 
 Steps: delete data/warehouse.db -> load raw CSVs -> load seeds -> run sql/*.sql in order
-       -> print row counts and headline numbers -> run the test suite (quality gate).
+       -> print row counts and headline numbers -> run the test suite (quality gate)
+       -> export dashboard/data.json (only if every test passed).
 If any test fails the run stops with exit code 1 and nothing downstream (dashboard export) runs.
 """
 import subprocess
@@ -13,6 +14,7 @@ import time
 from bgpipe.config import BOT_QUANTITY_THRESHOLD, SQL_DIR, WAREHOUSE
 from bgpipe.db import connect
 from bgpipe.ingest import load_raw, load_seeds
+from dashboard.export_data import main as export_dashboard
 
 # Values substituted into the SQL files, like dbt variables: {{NAME}} -> value.
 SQL_VARS = {"BOT_QUANTITY_THRESHOLD": BOT_QUANTITY_THRESHOLD}
@@ -69,6 +71,9 @@ def main():
     if result.returncode != 0:
         print("\nQUALITY GATE FAILED: the numbers above are NOT trustworthy. Fix the failing test(s) first.")
         return 1
+
+    print("\n5. Exporting dashboard data")
+    export_dashboard()
 
     print(f"\nAll tests passed. Built {WAREHOUSE.name} in {time.time() - start:.1f}s")
     return 0

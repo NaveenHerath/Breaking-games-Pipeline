@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e4e2dc;
+    --accent: #2f5d8a; --accent-2: #d08a2e; --good: #2e7d4f; --warn: #b5532d;
+    --heavy: #2f5d8a; --light: #7ea3c8; --invest: #d08a2e; --dont: #b9b6ae;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --card: #1d1d21; --ink: #ececef; --muted: #9a9aa2; --line: #2c2c32;
+      --accent: #6fa3d6; --accent-2: #e5a552; --good: #5cbf85; --warn: #e07a55;
+      --heavy: #6fa3d6; --light: #3f6789; --invest: #e5a552; --dont: #55545a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 16px 56px; }
+  header h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .grid { display: grid; gap: 16px; margin-top: 20px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); }
+  .two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .kpis { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+  .card h2 { margin: 0 0 2px; font-size: 16px; }
+  .card .q { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+  .kpi .label { color: var(--muted); font-size: 13px; }
+  .kpi .value { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; margin: 4px 0; }
+  .kpi .note { font-size: 12.5px; color: var(--muted); }
+  .chart { position: relative; height: 300px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px;
+         border: 1px solid var(--line); color: var(--muted); vertical-align: middle; margin-left: 6px; }
+  .tag.exact { color: var(--good); border-color: currentColor; }
+  .tag.est { color: var(--accent-2); border-color: currentColor; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { max-height: 420px; overflow: auto; }
+  .bucket-head td { background: color-mix(in srgb, var(--card) 85%, var(--line)); font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .caveats ul { margin: 0; padding-left: 18px; }
+  .caveats li { margin: 4px 0; }
+  .error { color: var(--warn); }
+  footer { margin-top: 24px; color: var(--muted); font-size: 12.5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Breaking Games · Holiday Dashboard</h1>
+    <p>Jan–Jul 2025 · every number comes from the tested pipeline (<code>mart_holiday_dashboard</code>, <code>mart_kpis</code>, <code>fct_*</code>)</p>
+  </header>
+
+  <section class="grid kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Where the money is <span class="tag exact">exact</span></h2>
+      <p class="q">What do we reprint? Revenue per product (bars, by rank) and cumulative share of revenue (line).</p>
+      <div class="chart" style="height:340px"><canvas id="pareto"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Reprint call <span class="tag exact">exact revenue</span></h2>
+      <p class="q">How many of each? Products grouped by reprint bucket.</p>
+      <div class="scroll"><table id="reprint"></table></div>
+    </div>
+    <div class="card">
+      <h2>Channels <span class="tag exact">exact</span></h2>
+      <p class="q">Did the $37K work? Checkout sessions as a % of sessions and of pageviews, by channel.</p>
+      <div class="chart" style="height:380px"><canvas id="channels"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid two">
+    <div class="card">
+      <h2>Meta campaigns <span class="tag exact">exact</span></h2>
+      <p class="q">Which ads to cut? Cost per result is only comparable within the same objective.</p>
+      <div class="scroll"><table id="campaigns"></table></div>
+    </div>
+    <div class="card">
+      <h2>Abandonment <span class="tag exact">exact</span></h2>
+      <p class="q">Is 91% real? Naive vs like-for-like (July 2025, bots removed).</p>
+      <div class="chart" style="height:240px"><canvas id="abandon"></canvas></div>
+      <p class="q" id="abandon-note" style="margin-top:10px"></p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card caveats">
+      <h2>How far can we lean on this?</h2>
+      <ul id="caveats"></ul>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const usd = (v, d = 0) => v == null ? "–" : "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (v, d = 1) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const num = v => v == null ? "–" : Number(v).toLocaleString("en-US");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const BUCKETS = ["Print heavy", "Print light", "Investigate", "Don't print"];
+const bucketColor = b => css({ "Print heavy": "--heavy", "Print light": "--light", "Investigate": "--invest", "Don't print": "--dont" }[b]);
+
+function setupChartDefaults() {
+  Chart.defaults.color = css("--muted");
+  Chart.defaults.borderColor = css("--line");
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.plugins.legend.labels.boxWidth = 12;
+}
+
+function kpiTiles(k, data) {
+  const tiles = [
+    ["Total revenue", usd(k.total_revenue, 2), `${k.products} products · total_sales incl. tax`],
+    ["Top-10 revenue share", pct(k.top10_revenue_share), `Top 3 alone: ${pct(k.top3_revenue_share)}`],
+    ["Adjusted abandonment", pct(k.abandonment_adjusted), `July 2025: ${k.july_clean_carts} carts vs ${k.july_orders} orders (naive ${pct(k.abandonment_naive)})`],
+    ["Meta cost per checkout session", usd(k.meta_cost_per_checkout_session, 2), `${usd(k.meta_spend)} spend / ${k.meta_checkout_sessions} checkout sessions`],
+  ];
+  document.getElementById("kpis").innerHTML = tiles.map(([l, v, n]) =>
+    `<div class="card kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
+}
+
+function pareto(products) {
+  new Chart(document.getElementById("pareto"), {
+    data: {
+      labels: products.map(p => p.revenue_rank),
+      datasets: [
+        { type: "line", label: "Cumulative % of revenue", data: products.map(p => p.cumulative_pct * 100),
+          yAxisID: "y2", borderColor: css("--accent-2"), backgroundColor: css("--accent-2"), pointRadius: 0, borderWidth: 2, tension: 0.15 },
+        { type: "bar", label: "Revenue (USD)", data: products.map(p => p.revenue), yAxisID: "y",
+          backgroundColor: products.map(p => bucketColor(p.reprint_bucket)) },
+      ],
+    },
+    options: {
+      maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      plugins: { tooltip: { callbacks: {
+        title: items => { const p = products[items[0].dataIndex]; return `#${p.revenue_rank} ${p.product_title}`; },
+        label: c => c.dataset.yAxisID === "y" ? ` Revenue: ${usd(c.raw, 2)} (${products[c.dataIndex].reprint_bucket})` : ` Cumulative: ${c.raw.toFixed(1)}%`,
+      } } },
+      scales: {
+        x: { title: { display: true, text: "Product revenue rank (1 = highest)" }, ticks: { autoSkip: true, maxTicksLimit: 20 }, grid: { display: false } },
+        y: { title: { display: true, text: "Revenue (USD)" }, ticks: { callback: v => usd(v) } },
+        y2: { position: "right", min: 0, max: 100, title: { display: true, text: "Cumulative share of revenue (%)" },
+              ticks: { callback: v => v + "%" }, grid: { drawOnChartArea: false } },
+      },
+    },
+  });
+}
+
+function reprintTable(products, reasons) {
+  let html = `<thead><tr><th>Product</th><th class="num">Revenue</th><th class="num">Units</th><th class="num">Pageviews</th></tr></thead><tbody>`;
+  for (const b of BUCKETS) {
+    const group = products.filter(p => p.reprint_bucket === b);
+    const total = group.reduce((s, p) => s + p.revenue, 0);
+    html += `<tr class="bucket-head"><td colspan="4"><span class="dot" style="background:${bucketColor(b)}"></span>${esc(b)} · ${group.length} products · ${usd(total)} <span style="font-weight:400;color:var(--muted)">— ${esc(reasons[b])}</span></td></tr>`;
+    html += group.map(p => `<tr><td>${esc(p.product_title)}</td><td class="num">${usd(p.revenue)}</td><td class="num">${num(p.units_sold)}</td><td class="num">${p.has_page_match ? num(p.pageviews) : "no page match"}</td></tr>`).join("");
+  }
+  document.getElementById("reprint").innerHTML = html + "</tbody>";
+}
+
+function channelChart(channels) {
+  new Chart(document.getElementById("channels"), {
+    type: "bar",
+    data: {
+      labels: channels.map(c => c.channel),
+      datasets: [
+        { label: "Checkouts per session (%)", data: channels.map(c => c.conversion_rate * 100), backgroundColor: css("--accent") },
+        { label: "Checkouts per pageview (%)", data: channels.map(c => c.checkouts_per_pageview * 100), backgroundColor: css("--light") },
+      ],
+    },
+    options: {
+      indexAxis: "y", maintainAspectRatio: false,
+      plugins: { tooltip: { callbacks: {
+        afterBody: items => { const c = channels[items[0].dataIndex];
+          return [`Sessions: ${num(c.sessions)}`, `Checkout sessions: ${num(c.checkout_sessions)}`]
+            .concat(c.spend_usd ? [`Spend: ${usd(c.spend_usd)} → ${usd(c.cost_per_checkout_session, 2)} per checkout session`] : []); },
+        label: c => ` ${c.dataset.label}: ${c.raw.toFixed(2)}%`,
+      } } },
+      scales: {
+        x: { title: { display: true, text: "Checkout sessions as % of sessions / pageviews" }, ticks: { callback: v => v + "%" } },
+        y: { ticks: { callback: function (v) { const c = channels[v]; return c.spend_usd ? `${c.channel} ($${Math.round(c.spend_usd / 1000)}K spend)` : c.channel; } } },
+      },
+    },
+  });
+}
+
+function campaignTable(campaigns) {
+  const unit = { "Traffic (landing page views)": "per landing page view", "Sales (purchases)": "per purchase",
+                 "Sales (add to cart)": "per add to cart", "Awareness (reach)": "per person reached", "No result recorded": "" };
+  const groups = [...new Set(campaigns.map(c => c.objective))];
+  let html = `<thead><tr><th>Campaign</th><th class="num">Spend</th><th class="num">Results</th><th class="num">Cost / result</th></tr></thead><tbody>`;
+  for (const g of groups) {
+    const rows = campaigns.filter(c => c.objective === g);
+    html += `<tr class="bucket-head"><td colspan="4">${esc(g)} <span style="font-weight:400;color:var(--muted)">${unit[g] ? "· cost " + unit[g] : "· no result to judge it by"}</span></td></tr>`;
+    html += rows.map(c => `<tr><td>${esc(c.campaign_name)}</td><td class="num">${usd(c.spend_usd)}</td><td class="num">${num(c.results)}</td><td class="num">${c.cost_per_result_usd == null ? "–" : usd(c.cost_per_result_usd, 2)}</td></tr>`).join("");
+  }
+  document.getElementById("campaigns").innerHTML = html + "</tbody>";
+}
+
+function abandonChart(k) {
+  new Chart(document.getElementById("abandon"), {
+    type: "bar",
+    data: { labels: ["Naive (all carts vs July orders)", "Adjusted (July only, bots removed)"],
+            datasets: [{ label: "Abandonment rate (%)", data: [k.abandonment_naive * 100, k.abandonment_adjusted * 100],
+                         backgroundColor: [css("--warn"), css("--good")] }] },
+    options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false },
+               tooltip: { callbacks: { label: c => ` ${c.raw.toFixed(1)}%` } } },
+               scales: { x: { min: 0, max: 100, title: { display: true, text: "Checkouts abandoned (%)" }, ticks: { callback: v => v + "%" } } } },
+  });
+  document.getElementById("abandon-note").textContent =
+    `The checkout export covers 2016–2025 (${num(k.abandoned_carts_all_time)} carts) but orders cover July 2025 only (${k.july_orders}). ` +
+    `Comparing like with like and removing ${k.bot_carts_all_time} bot carts (any line quantity > 5) gives ${pct(k.abandonment_adjusted)}.`;
+}
+
+function caveats(d) {
+  const m = d.page_match;
+  const items = [
+    `<span class="tag exact">exact</span> Revenue, units, Meta spend, orders, carts and abandonment come straight from Shopify and Meta exports.`,
+    `<span class="tag exact">exact</span> Channel conversion uses Shopify's own session counts; channels come from a reviewed referrer → channel table.`,
+    `<span class="tag est">estimate</span> Product pageviews depend on matching each product to its web page: ${m.matched} of ${m.products} products are matched (${pct(m.revenue_covered)} of revenue). Unmatched products show "no page match".`,
+    `<span class="tag est">estimate</span> Bot removal is a rule (any line quantity > 5), not ground truth.`,
+    `Meta "results" mean different things per campaign, so cost per result is compared only within one objective. "DA | Sales" spent ${usd(d.campaigns.filter(c => c.objective === "No result recorded").reduce((s, c) => s + c.spend_usd, 0))} with no recorded result.`,
+  ];
+  document.getElementById("caveats").innerHTML = items.map(i => `<li>${i}</li>`).join("");
+}
+
+fetch("data.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => {
+    setupChartDefaults();
+    kpiTiles(d.kpis, d);
+    pareto(d.products);
+    reprintTable(d.products, d.bucket_reasons);
+    channelChart(d.channels);
+    campaignTable(d.campaigns);
+    abandonChart(d.kpis);
+    caveats(d);
+    document.getElementById("footer").textContent = `Data generated ${d.generated_at} by run_pipeline.py`;
+  })
+  .catch(e => {
+    document.querySelector("main").insertAdjacentHTML("beforeend",
+      `<p class="error">Could not load data.json (${esc(e.message)}). Run <code>python run_pipeline.py</code>, then serve this folder: <code>python -m http.server 8000 -d dashboard</code>.</p>`);
+  });
+</script>
+</body>
+</html>
